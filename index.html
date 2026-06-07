@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medini Bharath — Data Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAFAF7;
+    --cream2: #F4F3EE;
+    --cream3: #ECEAE0;
+    --ink: #1C1C1A;
+    --ink2: #4A4A47;
+    --ink3: #7A7A76;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-mid: #5DCAA5;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --border: rgba(28,28,26,0.1);
+    --border2: rgba(28,28,26,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border2);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--ink2);
+    text-decoration: none; letter-spacing: 0.4px;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* SECTIONS */
+  section { padding: 100px 5vw; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.15; letter-spacing: -0.5px;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding-top: 120px;
+    padding-bottom: 80px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: 1.05; letter-spacing: -2px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .hero-name em { font-style: italic; color: var(--teal); }
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--ink2);
+    font-weight: 300;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+  .hero-desc {
+    font-size: 15px; color: var(--ink2); line-height: 1.8;
+    max-width: 480px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: var(--cream);
+    padding: 13px 28px; border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: all 0.25s;
+    letter-spacing: 0.2px;
+  }
+  .btn-primary:hover { background: var(--teal); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--border);
+    color: var(--ink2); padding: 12px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero-right {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .hero-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 28px;
+  }
+  .hero-card-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+  .hero-card-value { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--ink); }
+  .hero-card-sub { font-size: 13px; color: var(--ink3); margin-top: 4px; }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-item { text-align: center; padding: 20px; background: var(--cream2); border-radius: 16px; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--teal); }
+  .stat-lbl { font-size: 12px; color: var(--ink3); margin-top: 4px; }
+
+  .connect-links { display: flex; flex-direction: column; gap: 10px; }
+  .connect-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-radius: 12px;
+    background: var(--cream2);
+    text-decoration: none; color: var(--ink);
+    font-size: 13px; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .connect-link:hover { background: var(--cream3); }
+  .connect-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .connect-link span { color: var(--ink3); font-size: 12px; margin-left: auto; }
+
+  /* ABOUT */
+  #about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p { font-size: 16px; color: var(--ink2); line-height: 1.85; margin-bottom: 20px; }
+  .about-highlight {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; font-style: italic;
+    color: var(--teal); line-height: 1.5;
+    padding: 24px; background: var(--teal-light);
+    border-radius: 16px; margin-top: 8px;
+  }
+  .exp-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px; margin-bottom: 20px;
+  }
+  .exp-badge {
+    display: inline-block;
+    background: var(--amber-light); color: var(--amber);
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 12px;
+    border-radius: 20px; margin-bottom: 14px;
+  }
+  .exp-company { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--ink); margin-bottom: 6px; }
+  .exp-role { font-size: 14px; color: var(--teal); font-weight: 600; margin-bottom: 12px; }
+  .exp-desc { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+  /* SKILLS */
+  #skills { background: var(--cream2); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 48px; }
+  .skill-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 22px;
+  }
+  .skill-info h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .skill-info p { font-size: 12px; color: var(--ink3); }
+
+  .skill-categories { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+  .skill-cat {
+    background: white; border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px;
+  }
+  .skill-cat h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px; }
+  .skill-cat h3 svg { width: 18px; height: 18px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 13px; font-weight: 500;
+    border: 1px solid transparent;
+  }
+  .tag-teal { background: var(--teal-light); color: #085041; border-color: #9FE1CB; }
+  .tag-blue { background: var(--blue-light); color: #0C447C; border-color: #B5D4F4; }
+  .tag-purple { background: var(--purple-light); color: #3C3489; border-color: #CECBF6; }
+  .tag-amber { background: var(--amber-light); color: #633806; border-color: #FAC775; }
+  .tag-coral { background: var(--coral-light); color: #4A1B0C; border-color: #F5C4B3; }
+
+  /* PROJECTS */
+  #projects { background: white; }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 24px; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    background: var(--cream);
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.08); }
+  .project-visual {
+    height: 180px; padding: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px; position: relative; overflow: hidden;
+  }
+  .project-visual::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0.15;
+  }
+  .pv-teal { background: var(--teal-light); }
+  .pv-blue { background: var(--blue-light); }
+  .project-body { padding: 28px; background: white; }
+  .project-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .project-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--ink); margin-bottom: 12px; line-height: 1.3; }
+  .project-desc { font-size: 14px; color: var(--ink2); line-height: 1.75; margin-bottom: 20px; }
+  .project-features { list-style: none; margin-bottom: 24px; }
+  .project-features li {
+    font-size: 13px; color: var(--ink2);
+    padding: 6px 0; display: flex; align-items: flex-start; gap: 8px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .project-features li:last-child { border-bottom: none; }
+  .project-features li::before {
+    content: '→'; color: var(--teal); font-size: 12px; margin-top: 1px; flex-shrink: 0;
+  }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-pill {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+    padding: 4px 10px; border-radius: 20px;
+    background: var(--cream2); color: var(--ink2);
+    border: 1px solid var(--border);
+  }
+
+  /* CONTACT */
+  #contact { background: var(--ink); color: var(--cream); text-align: center; }
+  #contact .section-label { color: var(--teal-mid); }
+  #contact .section-title { color: var(--cream); }
+  #contact .section-title em { font-style: italic; color: var(--teal-mid); }
+  .contact-subtitle { font-size: 17px; color: rgba(250,250,247,0.55); max-width: 480px; margin: 0 auto 48px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 720px; margin: 0 auto 48px; }
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 24px;
+    text-decoration: none; color: var(--cream);
+    transition: background 0.25s;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .contact-card:hover { background: rgba(29,158,117,0.15); border-color: rgba(29,158,117,0.4); }
+  .contact-card svg { width: 28px; height: 28px; }
+  .contact-card-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(250,250,247,0.4); }
+  .contact-card-value { font-size: 13px; color: rgba(250,250,247,0.8); word-break: break-all; text-align: center; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 13px; color: rgba(250,250,247,0.3); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; gap: 48px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skill-categories { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 4vw; }
+    .nav-links { gap: 20px; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    section { padding: 72px 6vw; }
+    .hero-name { letter-spacing: -1px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">MB.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-up"><span></span> Open to opportunities</div>
+    <h1 class="hero-name fade-up delay-1">Medini<br><em>Bharath</em></h1>
+    <p class="hero-subtitle fade-up delay-2">Data Analytics Professional</p>
+    <p class="hero-desc fade-up delay-3">
+      Transforming raw data into meaningful insights through advanced analytics, 
+      visualisation, and machine learning — driving smarter business decisions.
+    </p>
+    <div class="hero-actions fade-up delay-4">
+      <a href="#projects" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        View Projects
+      </a>
+      <a href="#contact" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Get in Touch
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right fade-up delay-2">
+    <div class="hero-card">
+      <div class="hero-card-label">Current Role</div>
+      <div class="hero-card-value">Data Analyst</div>
+      <div class="hero-card-sub">ZeTheta Algorithm Pvt. Ltd. · Hyderabad</div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num">2+</div>
+        <div class="stat-lbl">Projects Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-lbl">Tools & Frameworks</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">ML</div>
+        <div class="stat-lbl">AI / Machine Learning</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">BI</div>
+        <div class="stat-lbl">Power BI & Tableau</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Connect</div>
+      <div class="connect-links">
+        <a href="https://linkedin.com/in/bharath-medini" target="_blank" class="connect-link">
+          <svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/bharath-medini
+          <span>↗</span>
+        </a>
+        <a href="https://github.com/Bharathmedini" target="_blank" class="connect-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          github.com/Bharathmedini
+          <span>↗</span>
+        </a>
+        <a href="mailto:bharathmedini2908@gmail.com" class="connect-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          bharathmedini2908@gmail.com
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="section-title">Analyst, builder,<br><em style="font-style:italic;color:var(--teal)">problem solver.</em></h2>
+      <p>
+        I'm a data analytics professional with hands-on experience turning complex datasets into 
+        actionable business intelligence. My work spans financial analytics, HR data modelling, 
+        AI-enabled systems, and interactive dashboards.
+      </p>
+      <p>
+        I bring a blend of statistical thinking and engineering craft — from writing clean Python 
+        pipelines to building polished Power BI dashboards that stakeholders actually use.
+      </p>
+      <div class="about-highlight">
+        "Data tells a story — my job is to make sure everyone can read it."
+      </div>
+    </div>
+    <div>
+      <div class="exp-card">
+        <div class="exp-badge">Work Experience</div>
+        <div class="exp-company">ZeTheta Algorithm Pvt. Ltd.</div>
+        <div class="exp-role">Data Analytics · Hyderabad, India</div>
+        <div class="exp-desc">
+          Worked on real-world data analytics projects involving financial and HR datasets. 
+          Developed Python-based data pipelines, created interactive dashboards in Power BI and 
+          Tableau, and applied machine learning models to derive business insights.
+        </div>
+      </div>
+      <div class="exp-card" style="background: var(--teal-light); border-color: #9FE1CB;">
+        <div style="font-size:12px;font-weight:600;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Education</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);margin-bottom:6px;">Data Analytics & Computer Science</div>
+        <div style="font-size:13px;color:#085041;line-height:1.6;">
+          Strong foundation in statistics, data structures, machine learning, and software engineering principles — applied through academic and industry projects.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Skills</div>
+  <h2 class="section-title">Tools & technologies<br>I work with</h2>
+
+  <div class="skills-grid">
+    <!-- Python -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#FFF3E0;">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <path d="M12 2C9.8 2 8 3.8 8 6v2H5C3.3 8 2 9.3 2 11v6c0 1.7 1.3 3 3 3h3v2c0 2.2 1.8 4 4 4s4-1.8 4-4v-2h3c1.7 0 3-1.3 3-3v-6c0-1.7-1.3-3-3-3h-3V6c0-2.2-1.8-4-4-4zm0 2c1.1 0 2 .9 2 2v2H10V6c0-1.1.9-2 2-2zm-1 9a1 1 0 1 1 2 0 1 1 0 0 1-2 0z" fill="#3776AB"/>
+        </svg>
+      </div>
+      <div class="skill-info"><h4>Python</h4><p>Core language</p></div>
+    </div>
+    <!-- Pandas -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#E8F5E9;">
+        <svg viewBox="0 0 24 24" width="26" height="26"><text y="20" font-size="20" fill="#150458">🐼</text></svg>
+      </div>
+      <div class="skill-info"><h4>Pandas</h4><p>Data wrangling</p></div>
+    </div>
+    <!-- NumPy -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#E3F2FD;">
+        <svg viewBox="0 0 24 24" width="26" height="26"><text y="20" font-size="18" fill="#4DABF7">∑</text></svg>
+      </div>
+      <div class="skill-info"><h4>NumPy</h4><p>Numerical computing</p></div>
+    </div>
+    <!-- Matplotlib -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#FEE8E8;">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <polyline points="3,17 7,11 11,14 15,7 19,10 22,5" stroke="#D63027" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="skill-info"><h4>Matplotlib</h4><p>Visualisation</p></div>
+    </div>
+    <!-- Seaborn -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#E8EAF6;">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="#5C6BC0" stroke-width="2"/>
+          <path d="M7 14c1-3 3-5 5-5s4 2 5 5" stroke="#5C6BC0" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="skill-info"><h4>Seaborn</h4><p>Statistical plots</p></div>
+    </div>
+    <!-- SQL -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#E1F5FE;">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <ellipse cx="12" cy="7" rx="8" ry="3" stroke="#0277BD" stroke-width="2"/>
+          <path d="M4 7v5c0 1.66 3.58 3 8 3s8-1.34 8-3V7" stroke="#0277BD" stroke-width="2"/>
+          <path d="M4 12v5c0 1.66 3.58 3 8 3s8-1.34 8-3v-5" stroke="#0277BD" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="skill-info"><h4>SQL</h4><p>Database querying</p></div>
+    </div>
+    <!-- Power BI -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#FFF8E1;">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <rect x="3" y="14" width="4" height="7" rx="1" fill="#F2C811"/>
+          <rect x="10" y="9" width="4" height="12" rx="1" fill="#F2C811"/>
+          <rect x="17" y="4" width="4" height="17" rx="1" fill="#F2C811"/>
+        </svg>
+      </div>
+      <div class="skill-info"><h4>Power BI</h4><p>BI dashboards</p></div>
+    </div>
+    <!-- Tableau -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#E8F5E9;">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <line x1="12" y1="3" x2="12" y2="21" stroke="#1F77B4" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="3" y1="12" x2="21" y2="12" stroke="#1F77B4" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="6" y1="6" x2="18" y2="18" stroke="#E15759" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="18" y1="6" x2="6" y2="18" stroke="#E15759" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="skill-info"><h4>Tableau</h4><p>Data storytelling</p></div>
+    </div>
+    <!-- Machine Learning -->
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#F3E5F5;">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <circle cx="12" cy="12" r="3" fill="#7B1FA2"/>
+          <circle cx="4" cy="8" r="2" fill="#CE93D8"/>
+          <circle cx="20" cy="8" r="2" fill="#CE93D8"/>
+          <circle cx="4" cy="16" r="2" fill="#CE93D8"/>
+          <circle cx="20" cy="16" r="2" fill="#CE93D8"/>
+          <line x1="6" y1="8.8" x2="9.5" y2="11" stroke="#AB47BC" stroke-width="1.5"/>
+          <line x1="18" y1="8.8" x2="14.5" y2="11" stroke="#AB47BC" stroke-width="1.5"/>
+          <line x1="6" y1="15.2" x2="9.5" y2="13" stroke="#AB47BC" stroke-width="1.5"/>
+          <line x1="18" y1="15.2" x2="14.5" y2="13" stroke="#AB47BC" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="skill-info"><h4>Machine Learning</h4><p>Predictive models</p></div>
+    </div>
+  </div>
+
+  <div class="skill-categories">
+    <div class="skill-cat">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Python Frameworks
+      </h3>
+      <div class="skill-tags">
+        <span class="skill-tag tag-teal">🐼 Pandas</span>
+        <span class="skill-tag tag-teal">∑ NumPy</span>
+        <span class="skill-tag tag-teal">📊 Matplotlib</span>
+        <span class="skill-tag tag-teal">🎨 Seaborn</span>
+        <span class="skill-tag tag-teal">🤖 Scikit-learn</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        Data & Databases
+      </h3>
+      <div class="skill-tags">
+        <span class="skill-tag tag-blue">🗄️ SQL</span>
+        <span class="skill-tag tag-blue">📁 Data Modelling</span>
+        <span class="skill-tag tag-blue">🔍 Query Optimisation</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Business Intelligence
+      </h3>
+      <div class="skill-tags">
+        <span class="skill-tag tag-amber">📊 Power BI</span>
+        <span class="skill-tag tag-amber">📈 Tableau</span>
+        <span class="skill-tag tag-amber">📉 Dashboard Design</span>
+        <span class="skill-tag tag-amber">🎯 KPI Reporting</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        AI & Machine Learning
+      </h3>
+      <div class="skill-tags">
+        <span class="skill-tag tag-purple">🧠 Classification</span>
+        <span class="skill-tag tag-purple">📦 Regression</span>
+        <span class="skill-tag tag-purple">🔮 NLP</span>
+        <span class="skill-tag tag-purple">📋 ATS Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured Projects</div>
+  <h2 class="section-title">Work that speaks<br>for itself</h2>
+
+  <div class="projects-grid">
+
+    <!-- Project 1: HR Financial -->
+    <div class="project-card">
+      <div class="project-visual pv-teal">
+        <svg viewBox="0 0 120 100" width="160" height="120" style="opacity:0.9">
+          <rect x="10" y="60" width="16" height="35" rx="3" fill="#1D9E75" opacity="0.7"/>
+          <rect x="32" y="45" width="16" height="50" rx="3" fill="#1D9E75" opacity="0.85"/>
+          <rect x="54" y="30" width="16" height="65" rx="3" fill="#1D9E75"/>
+          <rect x="76" y="40" width="16" height="55" rx="3" fill="#5DCAA5"/>
+          <rect x="98" y="20" width="16" height="75" rx="3" fill="#1D9E75"/>
+          <line x1="5" y1="15" x2="5" y2="95" stroke="#085041" stroke-width="2"/>
+          <line x1="5" y1="95" x2="118" y2="95" stroke="#085041" stroke-width="2"/>
+          <circle cx="18" cy="50" r="4" fill="#085041"/>
+          <circle cx="40" cy="36" r="4" fill="#085041"/>
+          <circle cx="62" cy="22" r="4" fill="#085041"/>
+          <circle cx="84" cy="32" r="4" fill="#085041"/>
+          <circle cx="106" cy="14" r="4" fill="#085041"/>
+          <polyline points="18,50 40,36 62,22 84,32 106,14" fill="none" stroke="#085041" stroke-width="2.5" stroke-dasharray="4,3"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="project-tag tag-teal">Finance · HR Analytics</div>
+        <h3 class="project-title">Human Resources Financial Analytics — Banking Sector</h3>
+        <p class="project-desc">
+          A comprehensive analytics solution examining HR cost structures, payroll trends, 
+          and financial performance across banking institutions — enabling data-driven 
+          workforce decisions.
+        </p>
+        <ul class="project-features">
+          <li>Payroll and compensation analysis across banking departments</li>
+          <li>Employee cost modelling and headcount optimisation</li>
+          <li>Interactive dashboards for HR and finance leadership</li>
+          <li>Trend forecasting using regression and time-series methods</li>
+          <li>Data cleaned and processed with Python (Pandas, NumPy)</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Pandas</span>
+          <span class="tech-pill">SQL</span>
+          <span class="tech-pill">Power BI</span>
+          <span class="tech-pill">Seaborn</span>
+          <span class="tech-pill">Machine Learning</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: AI Interview System -->
+    <div class="project-card">
+      <div class="project-visual pv-blue">
+        <svg viewBox="0 0 120 100" width="160" height="120" style="opacity:0.9">
+          <rect x="20" y="15" width="80" height="55" rx="8" fill="#B5D4F4"/>
+          <rect x="28" y="23" width="64" height="39" rx="4" fill="white" opacity="0.9"/>
+          <circle cx="60" cy="43" r="12" fill="#378ADD"/>
+          <path d="M52 43a8 8 0 0 1 16 0" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <line x1="60" y1="31" x2="60" y2="37" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="45" y="70" width="30" height="6" rx="3" fill="#378ADD" opacity="0.5"/>
+          <rect x="55" y="76" width="10" height="12" rx="2" fill="#378ADD" opacity="0.4"/>
+          <rect x="38" y="88" width="44" height="6" rx="3" fill="#185FA5" opacity="0.3"/>
+          <circle cx="88" cy="27" r="7" fill="#1D9E75"/>
+          <path d="M84.5 27l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="project-tag tag-blue">AI · Career Tech · NLP</div>
+        <h3 class="project-title">AI-Enabled Interview Simulation & ATS-Compatible Resume System</h3>
+        <p class="project-desc">
+          An intelligent career readiness platform that simulates real interviews using AI, 
+          analyses candidate responses, and generates ATS-optimised resumes — preparing 
+          candidates for the modern hiring pipeline.
+        </p>
+        <ul class="project-features">
+          <li>Real-time AI interview simulation with adaptive questioning</li>
+          <li>NLP-powered response evaluation and feedback engine</li>
+          <li>Automated ATS-compatible resume generation from user inputs</li>
+          <li>Keyword optimisation against job descriptions using text analysis</li>
+          <li>Career readiness score and personalised improvement suggestions</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">NLP</span>
+          <span class="tech-pill">Machine Learning</span>
+          <span class="tech-pill">Pandas</span>
+          <span class="tech-pill">Matplotlib</span>
+          <span class="tech-pill">Tableau</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's work<br><em>together</em></h2>
+  <p class="contact-subtitle">Open to full-time roles, freelance analytics projects, and collaborations in data science.</p>
+
+  <div class="contact-grid">
+    <a href="mailto:bharathmedini2908@gmail.com" class="contact-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#5DCAA5" stroke-width="1.5">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      <div class="contact-card-label">Email</div>
+      <div class="contact-card-value">bharathmedini2908@gmail.com</div>
+    </a>
+    <a href="https://linkedin.com/in/bharath-medini" target="_blank" class="contact-card">
+      <svg viewBox="0 0 24 24" fill="#5DCAA5" width="28" height="28">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+      </svg>
+      <div class="contact-card-label">LinkedIn</div>
+      <div class="contact-card-value">linkedin.com/in/bharath-medini</div>
+    </a>
+    <a href="https://github.com/Bharathmedini" target="_blank" class="contact-card">
+      <svg viewBox="0 0 24 24" fill="#5DCAA5" width="28" height="28">
+        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+      </svg>
+      <div class="contact-card-label">GitHub</div>
+      <div class="contact-card-value">github.com/Bharathmedini</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Medini Bharath · Data Analytics</p>
+  <p>Built with passion · Open to opportunities</p>
+</footer>
+
+</body>
+</html>
